@@ -40,7 +40,7 @@
                             {{ $order->chef->kitchen_name ?? $order->chef->name ?? __('Chef') }}
                         </span>
                         <a href="{{ route('orders.show', $order->id) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1" style="font-size: 0.8rem;">
-                            {{ __('Details') }} <i class="fas fa-chevron-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }} ms-1 small"></i>
+                            {{ __('Details') }} <i class="fas fa-chevron-{{ is_rtl() ? 'left' : 'right' }} ms-1 small"></i>
                         </a>
                     </div>
                 </div>

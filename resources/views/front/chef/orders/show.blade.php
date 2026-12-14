@@ -7,7 +7,7 @@
     <div class="d-flex align-items-center justify-content-between mb-3">
         <div class="d-flex align-items-center gap-2">
             <a href="{{ route('chef.orders.index') }}" class="btn btn-sm d-flex align-items-center justify-content-center rounded-circle border border-subtle text-secondary" style="width: 40px; height: 40px; background: #151515;">
-                <i class="fas fa-arrow-{{ app()->getLocale() == 'ar' ? 'right' : 'left' }}"></i>
+                <i class="fas fa-arrow-{{ is_rtl() ? 'right' : 'left' }}"></i>
             </a>
             <div>
                 <h1 class="h5 fw-bold text-light mb-0">{{ __('Order Details') }}</h1>

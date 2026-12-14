@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ is_rtl() ? 'rtl' : 'ltr' }}">
 
 <head>
     <meta charset="utf-8">
@@ -21,7 +21,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/images/logo.png') }}">
 
     <!-- Styles -->
-    @if(app()->getLocale() == 'ar')
+    @if(is_rtl())
         @vite(['resources/css/app-rtl.css', 'resources/js/app.js'])
     @else
         @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -137,11 +137,12 @@
 
                     <li class="nav-item dropdown me-3">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                            <i class="fas fa-globe me-1"></i> {{ app()->getLocale() == 'ar' ? __('Arabic') : __('English') }}
+                            <i class="fas fa-globe me-1"></i> {{ __(config('app.locale_names')[app()->getLocale()] ?? 'English') }}
                         </a>
                         <ul class="dropdown-menu dropdown-menu-dark border border-secondary border-opacity-10 shadow">
-                            <li><a class="dropdown-item" href="{{ route('lang.switch', 'en') }}">{{ __('English') }}</a></li>
-                            <li><a class="dropdown-item" href="{{ route('lang.switch', 'ar') }}">{{ __('Arabic') }}</a></li>
+                            @foreach (config('app.locales') as $availableLocale)
+                                <li><a class="dropdown-item" href="{{ route('lang.switch', $availableLocale) }}">{{ __(config('app.locale_names')[$availableLocale] ?? $availableLocale) }}</a></li>
+                            @endforeach
                         </ul>
                     </li>
 

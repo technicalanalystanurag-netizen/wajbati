@@ -6,10 +6,10 @@
         <!-- Title and Count Badge (Ref 2) -->
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h1 class="fw-bolder text-light mb-0" style="font-size: 28px; letter-spacing: -0.02em;">
-                {{ __('الوجبات') }}
+                {{ __('Meals') }}
             </h1>
             <span class="text-secondary fw-semibold" style="font-size: 14px;">
-                {{ $meals->total() }} {{ __('وجبة') }}
+                {{ $meals->total() }} {{ __('meals') }}
             </span>
         </div>
 
@@ -20,7 +20,7 @@
                        name="search"
                        class="form-control rounded-4 text-light border-0 py-2.5 px-4 shadow-none"
                        style="background: #1c1c1c; font-size: 15px;"
-                       placeholder="{{ __('ابحث عن وجبة أو مطبخ') }}"
+                       placeholder="{{ __('Search for a meal or kitchen') }}"
                        value="{{ request('search') }}"
                        aria-label="{{ __('Search meals') }}">
                 <button type="submit" class="btn position-absolute end-0 top-50 translate-middle-y text-secondary border-0 p-0 pe-3" aria-label="{{ __('Search') }}">
@@ -37,7 +37,7 @@
                     style="background: #1c1c1c; color: #ff7a18; border: 1px solid rgba(255, 122, 24, 0.3) !important; font-size: 13px; font-weight: 700;"
                     data-bs-toggle="offcanvas" data-bs-target="#mobileFilterSheet">
                 <i class="fas fa-sliders-h small"></i>
-                <span>{{ __('الفلاتر') }}</span>
+                <span>{{ __('Filters') }}</span>
                 @if(request('category') || request('min_price') || request('max_price') || (request('sort') && request('sort') !== 'newest'))
                     <span class="rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 6px; height: 6px; background: #ff7a18;"></span>
                 @endif
@@ -47,7 +47,7 @@
             <a href="{{ route('meals.index') }}"
                class="btn rounded-pill px-3.5 py-1.5 flex-shrink-0 text-decoration-none border-0"
                style="font-size: 13px; font-weight: 700; {{ !request('category') ? 'background: #ff7a18; color: #1b0e03 !important;' : 'background: #1c1c1c; color: #f2f2f2; border: 1px solid rgba(255,255,255,0.08) !important;' }}">
-                {{ __('الكل') }}
+                {{ __('All') }}
             </a>
 
             <!-- Category Chips -->
@@ -244,10 +244,10 @@
                 <i class="fas fa-times" style="font-size: 14px;"></i>
             </button>
             <h5 class="offcanvas-title fw-bolder text-light mb-0" id="mobileFilterLabel" style="font-size: 20px;">
-                {{ __('الفلاتر') }}
+                {{ __('Filters') }}
             </h5>
             <a href="{{ route('meals.index') }}" class="text-decoration-none fw-bold" style="color: #ff7a18; font-size: 14px;">
-                {{ __('مسح الكل') }}
+                {{ __('Clear All') }}
             </a>
         </div>
         <div class="offcanvas-body p-4 pt-2">
@@ -258,7 +258,7 @@
 
                 <!-- Categories Multi-select Chips (Ref 3) -->
                 <div class="mb-4">
-                    <label class="form-label text-light fw-bold mb-3" style="font-size: 14px;">{{ __('التصنيف') }}</label>
+                    <label class="form-label text-light fw-bold mb-3" style="font-size: 14px;">{{ __('Category') }}</label>
                     <div class="d-flex flex-wrap gap-2">
                         @foreach($categories as $cat)
                             <label class="btn rounded-pill px-3 py-1.5 border-0 d-inline-flex align-items-center gap-1.5 cursor-pointer"
@@ -276,7 +276,7 @@
                 <!-- Price Range Slider (Ref 3) -->
                 <div class="mb-4">
                     <div class="d-flex justify-content-between align-items-center mb-2">
-                        <label class="form-label text-light fw-bold mb-0" style="font-size: 14px;">{{ __('السعر الأقصى') }}</label>
+                        <label class="form-label text-light fw-bold mb-0" style="font-size: 14px;">{{ __('Max Price') }}</label>
                         <span class="fw-bold" style="color: #ff7a18; font-size: 16px;" id="priceValDisplayMeals">₪{{ request('max_price', 60) }}</span>
                     </div>
                     <input type="range" name="max_price" class="form-range custom-orange-range" min="10" max="100" step="5"
@@ -290,19 +290,19 @@
 
                 <!-- Sort Segmented Control (Ref 3) -->
                 <div class="mb-4">
-                    <label class="form-label text-light fw-bold mb-3" style="font-size: 14px;">{{ __('الترتيب') }}</label>
+                    <label class="form-label text-light fw-bold mb-3" style="font-size: 14px;">{{ __('Sort') }}</label>
                     <div class="d-flex p-1 rounded-4" style="background: #1c1c1c; border: 1px solid rgba(255, 255, 255, 0.08);">
                         <label class="flex-grow-1 text-center py-2 rounded-3 cursor-pointer mb-0 {{ request('sort', 'newest') == 'newest' ? 'bg-primary text-dark fw-bold' : 'text-secondary' }}" style="font-size: 12px; color: {{ request('sort', 'newest') == 'newest' ? '#1b0e03 !important;' : '' }}">
                             <input type="radio" name="sort" value="newest" class="d-none" {{ request('sort', 'newest') == 'newest' ? 'checked' : '' }}>
-                            {{ __('الأحدث') }}
+                            {{ __('Newest') }}
                         </label>
                         <label class="flex-grow-1 text-center py-2 rounded-3 cursor-pointer mb-0 {{ request('sort') == 'top_rated' ? 'bg-primary text-dark fw-bold' : 'text-secondary' }}" style="font-size: 12px; color: {{ request('sort') == 'top_rated' ? '#1b0e03 !important;' : '' }}">
                             <input type="radio" name="sort" value="top_rated" class="d-none" {{ request('sort') == 'top_rated' ? 'checked' : '' }}>
-                            {{ __('الأعلى تقييماً') }}
+                            {{ __('Top Rated') }}
                         </label>
                         <label class="flex-grow-1 text-center py-2 rounded-3 cursor-pointer mb-0 {{ request('sort') == 'price_low' ? 'bg-primary text-dark fw-bold' : 'text-secondary' }}" style="font-size: 12px; color: {{ request('sort') == 'price_low' ? '#1b0e03 !important;' : '' }}">
                             <input type="radio" name="sort" value="price_low" class="d-none" {{ request('sort') == 'price_low' ? 'checked' : '' }}>
-                            {{ __('الأقل سعراً') }}
+                            {{ __('Price: Low to High') }}
                         </label>
                     </div>
                 </div>
@@ -310,8 +310,8 @@
                 <!-- Verified Kitchens Switch (Ref 3) -->
                 <div class="d-flex justify-content-between align-items-center p-3 rounded-4 mb-4" style="background: #1c1c1c; border: 1px solid rgba(255, 255, 255, 0.08);">
                     <div>
-                        <h6 class="fw-bold text-light mb-0" style="font-size: 14px;">{{ __('مطابخ موثقة فقط') }}</h6>
-                        <small class="text-secondary" style="font-size: 11px;">{{ __('شيفات تم التحقق من مطابخهم') }}</small>
+                        <h6 class="fw-bold text-light mb-0" style="font-size: 14px;">{{ __('Verified Kitchens Only') }}</h6>
+                        <small class="text-secondary" style="font-size: 11px;">{{ __('Chefs with verified home kitchens') }}</small>
                     </div>
                     <div class="form-check form-switch m-0 p-0">
                         <input class="form-check-input ms-0 custom-switch" type="checkbox" role="switch" id="verifiedSwitchMeals" style="width: 48px; height: 26px;">
@@ -320,7 +320,7 @@
 
                 <!-- Sticky Primary Button (Ref 3) -->
                 <button type="submit" class="btn btn-primary w-100 rounded-pill py-3 fw-bolder shadow-sm" style="font-size: 16px; color: #1b0e03 !important;">
-                    {{ __('عرض :count وجبة', ['count' => $meals->total()]) }}
+                    {{ __('Show :count meals', ['count' => $meals->total()]) }}
                 </button>
             </form>
         </div>

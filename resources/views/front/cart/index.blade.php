@@ -7,7 +7,7 @@
     <div class="px-3 pt-3 pb-2 d-flex align-items-center justify-content-between border-bottom border-secondary border-opacity-10" style="background: var(--surface-1);">
         <div class="d-flex align-items-center gap-3">
             <a href="{{ route('meals.index') }}" class="btn p-0 text-light d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
-                <i class="fas fa-chevron-{{ app()->getLocale() == 'ar' ? 'right' : 'left' }}"></i>
+                <i class="fas fa-chevron-{{ is_rtl() ? 'right' : 'left' }}"></i>
             </a>
             <h1 class="h5 fw-bold text-light mb-0">{{ __('Shopping Cart') }}</h1>
         </div>
@@ -161,7 +161,7 @@
                         <button type="submit" class="btn btn-primary rounded-pill fw-bold flex-grow-1 d-flex align-items-center justify-content-center gap-2"
                                 style="height: 48px; font-size: 0.95rem;">
                             <span>{{ __('Complete Order') }}</span>
-                            <i class="fas fa-arrow-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }}"></i>
+                            <i class="fas fa-arrow-{{ is_rtl() ? 'left' : 'right' }}"></i>
                         </button>
                     </div>
                 </div>

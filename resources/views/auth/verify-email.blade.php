@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ is_rtl() ? 'rtl' : 'ltr' }}">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ config('app.name', 'Wajbati') }} - {{ __('Verify Email') }}</title>
     <link rel="icon" type="image/png" href="{{ asset('assets/images/logo.png') }}">
-    @if(app()->getLocale() == 'ar')
+    @if(is_rtl())
         @vite(['resources/css/app-rtl.css', 'resources/js/app.js'])
     @else
         @vite(['resources/css/app.css', 'resources/js/app.js'])

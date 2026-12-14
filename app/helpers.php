@@ -1,5 +1,15 @@
 <?php
 
+if (! function_exists('is_rtl')) {
+    /**
+     * Determine whether the active locale is rendered right-to-left.
+     */
+    function is_rtl(): bool
+    {
+        return in_array(app()->getLocale(), config('app.rtl_locales', []), true);
+    }
+}
+
 if (! function_exists('money')) {
     /**
      * Format a monetary amount using the configured shop currency.
@@ -11,7 +21,7 @@ if (! function_exists('money')) {
         $currencyConfig = config('shop.currency');
         $symbol = is_array($currencyConfig) ? ($currencyConfig['symbol'] ?? '₪') : (string) ($currencyConfig ?: '₪');
 
-        return app()->getLocale() === 'ar'
+        return is_rtl()
             ? "{$formatted} {$symbol}"
             : "{$symbol} {$formatted}";
     }

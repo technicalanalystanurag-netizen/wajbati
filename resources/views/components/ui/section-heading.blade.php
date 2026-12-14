@@ -20,7 +20,7 @@
     @if($viewAllUrl)
         <a href="{{ $viewAllUrl }}" class="btn btn-link text-primary text-decoration-none fw-semibold d-inline-flex align-items-center gap-1 p-0">
             <span>{{ $viewAllText ?: __('View All') }}</span>
-            <i class="fas fa-arrow-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }} small"></i>
+            <i class="fas fa-arrow-{{ is_rtl() ? 'left' : 'right' }} small"></i>
         </a>
     @elseif(isset($actions))
         <div>

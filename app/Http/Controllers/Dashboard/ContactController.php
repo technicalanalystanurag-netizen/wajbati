@@ -57,7 +57,7 @@ class ContactController extends Controller
      */
     public function show(Contact $contact)
     {
-        // تعليم الرسالة كمقروءة
+        // Mark the message as read
         if (! $contact->is_read) {
             $contact->update(['is_read' => true]);
         }

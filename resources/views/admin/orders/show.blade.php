@@ -4,7 +4,7 @@
         <x-ui.page-header :title="__('Order') . ' #' . $order->id">
             <x-slot name="actions">
                 <a href="{{ route('dashboard.orders.index') }}" class="btn btn-outline-subtle rounded-pill px-4 text-secondary">
-                    <i class="fas fa-arrow-{{ app()->getLocale() == 'ar' ? 'right' : 'left' }} me-1"></i> {{ __('Back to List') }}
+                    <i class="fas fa-arrow-{{ is_rtl() ? 'right' : 'left' }} me-1"></i> {{ __('Back to List') }}
                 </a>
             </x-slot>
         </x-ui.page-header>

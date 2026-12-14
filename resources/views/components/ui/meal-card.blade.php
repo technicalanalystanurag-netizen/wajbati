@@ -214,7 +214,7 @@
                     @endif
 
                     <a href="{{ route('meals.show', $meal->id) }}" class="btn btn-outline-subtle btn-sm rounded-circle d-flex align-items-center justify-content-center p-0" style="width: 32px; height: 32px;" title="{{ __('View Details') }}">
-                        <i class="fas fa-arrow-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }} small"></i>
+                        <i class="fas fa-arrow-{{ is_rtl() ? 'left' : 'right' }} small"></i>
                     </a>
                 </div>
             </div>

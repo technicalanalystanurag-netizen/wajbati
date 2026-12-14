@@ -92,8 +92,8 @@ class FullSiteSmokeAndFeaturesTest extends TestCase
     public function test_guest_interactive_features(): void
     {
         // 1. Language switcher
-        $this->get(route('lang.switch', 'ar'))->assertRedirect();
-        $this->assertEquals('ar', session('locale'));
+        $this->get(route('lang.switch', 'hi'))->assertRedirect();
+        $this->assertEquals('hi', session('locale'));
         $this->get(route('lang.switch', 'en'))->assertRedirect();
         $this->assertEquals('en', session('locale'));
 

@@ -5,7 +5,7 @@
             :subtitle="__('Update category details and preferences.')">
             <x-slot name="actions">
                 <a href="{{ route('dashboard.category.index') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
-                    <i class="fas fa-arrow-{{ app()->getLocale() == 'ar' ? 'right' : 'left' }} me-1"></i> {{ __('Back to Categories') }}
+                    <i class="fas fa-arrow-{{ is_rtl() ? 'right' : 'left' }} me-1"></i> {{ __('Back to Categories') }}
                 </a>
             </x-slot>
         </x-ui.page-header>

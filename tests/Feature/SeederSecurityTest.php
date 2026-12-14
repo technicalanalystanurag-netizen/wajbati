@@ -17,8 +17,15 @@ test('meal seeder does not create users when run alone', function () {
 test('database seeder in production never creates demo users', function () {
     App::detectEnvironment(fn () => 'production');
 
-    putenv('ADMIN_EMAIL=prod-admin@wajbati.com');
-    putenv('ADMIN_PASSWORD=SuperSecretProdPassword123!');
+    $originalAdminEmail = $_ENV['ADMIN_EMAIL'] ?? null;
+    $originalAdminPassword = $_ENV['ADMIN_PASSWORD'] ?? null;
+
+    // env() reads $_SERVER first, so putenv() alone is not enough to override .env.
+    foreach (['ADMIN_EMAIL' => 'prod-admin@wajbati.com', 'ADMIN_PASSWORD' => 'SuperSecretProdPassword123!'] as $key => $value) {
+        putenv("{$key}={$value}");
+        $_ENV[$key] = $value;
+        $_SERVER[$key] = $value;
+    }
 
     $seeder = new DatabaseSeeder;
     $seeder->run();
@@ -30,5 +37,17 @@ test('database seeder in production never creates demo users', function () {
         ->and(User::where('role', 'chef')->count())->toBe(0);
 
     // Reset environment
+    foreach (['ADMIN_EMAIL' => $originalAdminEmail, 'ADMIN_PASSWORD' => $originalAdminPassword] as $key => $value) {
+        if ($value === null) {
+            putenv($key);
+            unset($_ENV[$key], $_SERVER[$key]);
+
+            continue;
+        }
+        putenv("{$key}={$value}");
+        $_ENV[$key] = $value;
+        $_SERVER[$key] = $value;
+    }
+
     App::detectEnvironment(fn () => 'testing');
 });

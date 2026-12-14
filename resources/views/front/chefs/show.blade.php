@@ -8,7 +8,7 @@
             <a href="{{ route('chefs.index') }}"
                class="btn d-inline-flex align-items-center justify-content-center rounded-circle border border-secondary border-opacity-25"
                style="width: 40px; height: 40px; background: rgba(21, 21, 21, 0.75); color: #f2f2f2;">
-                <i class="fas fa-chevron-{{ app()->getLocale() == 'ar' ? 'right' : 'left' }}"></i>
+                <i class="fas fa-chevron-{{ is_rtl() ? 'right' : 'left' }}"></i>
             </a>
             <span class="fw-bold text-light small">{{ $chef->kitchen_name ?? $chef->name }}</span>
             <button type="button"

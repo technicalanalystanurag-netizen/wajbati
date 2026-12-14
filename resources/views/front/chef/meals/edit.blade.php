@@ -6,7 +6,7 @@
     <!-- Mobile Top Bar -->
     <div class="d-flex align-items-center gap-2 mb-3">
         <a href="{{ route('chef.meals.index') }}" class="btn btn-sm d-flex align-items-center justify-content-center rounded-circle border border-subtle text-secondary" style="width: 40px; height: 40px; background: #151515;">
-            <i class="fas fa-arrow-{{ app()->getLocale() == 'ar' ? 'right' : 'left' }}"></i>
+            <i class="fas fa-arrow-{{ is_rtl() ? 'right' : 'left' }}"></i>
         </a>
         <div style="min-width: 0;">
             <h1 class="h5 fw-bold text-light mb-0 text-truncate">{{ __('Edit Meal') }}</h1>

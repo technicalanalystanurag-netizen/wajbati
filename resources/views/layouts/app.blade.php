@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ is_rtl() ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
     <link rel="icon" type="image/png" href="{{ asset('assets/images/logo.png') }}">
 
     <!-- Scripts & Styles -->
-    @if(app()->getLocale() == 'ar')
+    @if(is_rtl())
         @vite(['resources/css/app-rtl.css', 'resources/js/app.js'])
     @else
         @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -41,9 +41,10 @@
                     <!-- Right: Locale & User Dropdown -->
                     <div class="d-flex align-items-center gap-3">
                         <!-- Language Switcher -->
-                        <a href="{{ route('lang.switch', app()->getLocale() == 'ar' ? 'en' : 'ar') }}"
+                        @php($toggleLocale = app()->getLocale() === config('app.locales')[0] ? config('app.locales')[1] : config('app.locales')[0])
+                        <a href="{{ route('lang.switch', $toggleLocale) }}"
                            class="btn btn-sm bg-surface-2 text-secondary border border-subtle rounded-pill px-3 fw-semibold">
-                            {{ app()->getLocale() == 'ar' ? 'English' : 'العربية' }}
+                            {{ __(config('app.locale_names')[$toggleLocale] ?? 'English') }}
                         </a>
 
                         <!-- User Profile Menu -->

@@ -21,7 +21,7 @@
                 <a href="{{ url()->previous() != url()->current() ? url()->previous() : route('meals.index') }}"
                    class="btn d-inline-flex align-items-center justify-content-center rounded-circle border border-secondary border-opacity-25"
                    style="width: 42px; height: 42px; background: rgba(21, 21, 21, 0.75); backdrop-filter: blur(8px); color: #f2f2f2;">
-                    <i class="fas fa-chevron-{{ app()->getLocale() == 'ar' ? 'right' : 'left' }}"></i>
+                    <i class="fas fa-chevron-{{ is_rtl() ? 'right' : 'left' }}"></i>
                 </a>
                 <div class="d-flex align-items-center gap-2">
                     <button type="button" class="btn d-inline-flex align-items-center justify-content-center rounded-circle border border-secondary border-opacity-25"

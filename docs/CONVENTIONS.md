@@ -15,12 +15,12 @@ This document establishes the architecture, code conventions, standards, and rul
 
 ## 2. Localization & i18n Rules
 
-- **Primary Locale:** Arabic (`ar`, RTL).
+- **Primary Locale:** Hindi (`hi`, LTR).
 - **Secondary Locale:** English (`en`, LTR).
 - **Strings:** Every user-visible string must be wrapped in `__('Translation Key or English string')`.
-- **Translations Storage:** Main files are `lang/ar.json` and `lang/en.json`.
-- **Sub-agent Convention:** Parallel streams write translation additions to `lang/_pending/<stream-id>.json`. The orchestrator merges, deduplicates, and sorts them into `lang/ar.json` and `lang/en.json` at stream merge time. `lang/_pending/` must remain empty at the end of each phase.
-- **RTL Support:** Use Bootstrap 5 RTL (`bootstrap.rtl.min.css`) when the active locale is Arabic. Use logical CSS utilities (`ms-*`, `me-*`, `text-start`, `text-end`) instead of directional ones (`ml-*`, `mr-*`, `text-left`, `text-right`).
+- **Translations Storage:** Main files are `lang/hi.json` and `lang/en.json`.
+- **Sub-agent Convention:** Parallel streams write translation additions to `lang/_pending/<stream-id>.json`. The orchestrator merges, deduplicates, and sorts them into `lang/hi.json` and `lang/en.json` at stream merge time. `lang/_pending/` must remain empty at the end of each phase.
+- **RTL Support:** The supported locales live in `config/app.php` (`locales`), and right-to-left locales live in `config/app.php` (`rtl_locales`). Use the `is_rtl()` helper in views instead of comparing the locale to a literal. When a locale is listed in `rtl_locales`, Bootstrap 5 RTL (`bootstrap.rtl.min.css`) is loaded; otherwise the standard LTR bundle is used. Use logical CSS utilities (`ms-*`, `me-*`, `text-start`, `text-end`) instead of directional ones (`ml-*`, `mr-*`, `text-left`, `text-right`).
 
 ---
 

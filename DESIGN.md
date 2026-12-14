@@ -43,8 +43,8 @@ Wajbati’s visual identity communicates culinary warmth, appetizing intimacy, a
 
 ---
 
-## 3. Directionality & RTL-First Standard
-- **Layout:** RTL is primary (`dir="rtl"` when locale is `ar`). LTR supported for English (`dir="ltr"`).
+## 3. Directionality & LTR-First Standard
+- **Layout:** LTR is primary — Hindi (`hi`) and English (`en`) both render with `dir="ltr"`. RTL locales are opt-in via the `rtl_locales` list in `config/app.php`; the `is_rtl()` helper drives the `dir` attribute, the Bootstrap bundle selection, and arrow/chevron direction in views.
 - **Logical Properties:** All margins, paddings, and alignments use logical CSS utility classes:
   - Margins: `ms-*` (margin-start), `me-*` (margin-end)
   - Paddings: `ps-*` (padding-start), `pe-*` (padding-end)

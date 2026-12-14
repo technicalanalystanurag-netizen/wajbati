@@ -7,7 +7,7 @@
     <div class="d-flex align-items-center justify-content-between mb-3">
         <div class="d-flex align-items-center gap-2">
             <a href="{{ route('chef.dashboard') }}" class="btn btn-sm d-flex align-items-center justify-content-center rounded-circle border border-subtle text-secondary" style="width: 40px; height: 40px; background: #151515;">
-                <i class="fas fa-arrow-{{ app()->getLocale() == 'ar' ? 'right' : 'left' }}"></i>
+                <i class="fas fa-arrow-{{ is_rtl() ? 'right' : 'left' }}"></i>
             </a>
             <div>
                 <h1 class="h5 fw-bold text-light mb-0">{{ __('Earnings & Performance') }}</h1>
@@ -112,7 +112,7 @@
         :subtitle="__('Track your kitchen revenue, order volume, and daily fulfillment capacity.')">
         <x-slot name="actions">
             <a href="{{ route('chef.dashboard') }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">
-                <i class="fas fa-arrow-{{ app()->getLocale() == 'ar' ? 'right' : 'left' }} me-1"></i>{{ __('Back to Dashboard') }}
+                <i class="fas fa-arrow-{{ is_rtl() ? 'right' : 'left' }} me-1"></i>{{ __('Back to Dashboard') }}
             </a>
         </x-slot>
     </x-ui.page-header>

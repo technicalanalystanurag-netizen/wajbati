@@ -16,10 +16,10 @@
         <!-- Large Greeting & Subtitle (Ref 1) -->
         <div class="mb-3">
             <h1 class="fw-bolder text-light mb-1" style="font-size: 28px; letter-spacing: -0.02em;">
-                {{ __('أهلاً بيك') }}
+                {{ __('Welcome') }}
             </h1>
             <p class="text-secondary mb-0" style="font-size: 14px;">
-                {{ __('شو بدك تاكل اليوم؟') }}
+                {{ __('What would you like to eat today?') }}
             </p>
         </div>
 
@@ -39,7 +39,7 @@
                            name="search"
                            class="form-control rounded-4 text-light border-0 py-2.5 px-4 shadow-none"
                            style="background: #1c1c1c; font-size: 15px;"
-                           placeholder="{{ __('دوّر على وجبة أو مطبخ') }}"
+                           placeholder="{{ __('Search for a meal or kitchen') }}"
                            aria-label="{{ __('Search meals') }}">
                     <button type="submit" class="btn position-absolute end-0 top-50 translate-middle-y text-secondary border-0 p-0 pe-3" aria-label="{{ __('Search') }}">
                         <i class="fas fa-search" style="font-size: 15px;"></i>
@@ -52,9 +52,9 @@
         @if($activeCategories->isNotEmpty())
             <div class="mb-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h2 class="fw-bold text-light mb-0" style="font-size: 17px;">{{ __('التصنيفات') }}</h2>
+                    <h2 class="fw-bold text-light mb-0" style="font-size: 17px;">{{ __('Categories') }}</h2>
                     <a href="{{ route('meals.index') }}" class="text-decoration-none fw-bold small" style="color: #ff7a18; font-size: 12px;">
-                        {{ __('عرض الكل') }}
+                        {{ __('View All') }}
                     </a>
                 </div>
 
@@ -69,9 +69,9 @@
         <!-- Popular Meals Section: 2-Column Mobile Grid (Ref 1) -->
         <div class="mb-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h2 class="fw-bold text-light mb-0" style="font-size: 17px;">{{ __('الأكثر طلباً') }}</h2>
+                <h2 class="fw-bold text-light mb-0" style="font-size: 17px;">{{ __('Most Popular') }}</h2>
                 <a href="{{ route('meals.index') }}" class="text-decoration-none fw-bold small" style="color: #ff7a18; font-size: 12px;">
-                    {{ __('عرض الكل') }}
+                    {{ __('View All') }}
                 </a>
             </div>
 
@@ -87,9 +87,9 @@
         <!-- Featured Chefs Section: Compact Mobile Preview -->
         <div class="mb-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h2 class="fw-bold text-light mb-0" style="font-size: 17px;">{{ __('طهاة متميزون') }}</h2>
+                <h2 class="fw-bold text-light mb-0" style="font-size: 17px;">{{ __('Featured Chefs') }}</h2>
                 <a href="{{ route('chefs.index') }}" class="text-decoration-none fw-bold small" style="color: #ff7a18; font-size: 12px;">
-                    {{ __('عرض الكل') }}
+                    {{ __('View All') }}
                 </a>
             </div>
 
@@ -110,11 +110,11 @@
                             <div>
                                 <h6 class="fw-bold text-light mb-0" style="font-size: 14px;">{{ $chef->kitchen_name ?? $chef->name }}</h6>
                                 <small class="text-secondary" style="font-size: 11px;">
-                                    <i class="fas fa-star text-warning me-1"></i>5.0 • {{ $chef->meals_count ?? $chef->meals->count() }} {{ __('وجبات') }}
+                                    <i class="fas fa-star text-warning me-1"></i>5.0 • {{ $chef->meals_count ?? $chef->meals->count() }} {{ __('meals') }}
                                 </small>
                             </div>
                         </div>
-                        <i class="fas fa-chevron-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }} text-secondary" style="font-size: 12px;"></i>
+                        <i class="fas fa-chevron-{{ is_rtl() ? 'left' : 'right' }} text-secondary" style="font-size: 12px;"></i>
                     </a>
                 @endforeach
             </div>
@@ -235,7 +235,7 @@
             </div>
             <a href="{{ route('meals.index') }}" class="btn btn-link text-primary text-decoration-none fw-semibold d-inline-flex align-items-center gap-1 p-0">
                 <span>{{ __('View All') }}</span>
-                <i class="fas fa-arrow-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }} small"></i>
+                <i class="fas fa-arrow-{{ is_rtl() ? 'left' : 'right' }} small"></i>
             </a>
         </div>
 
@@ -278,7 +278,7 @@
             </div>
             <a href="{{ route('chefs.index') }}" class="btn btn-link text-primary text-decoration-none fw-semibold d-inline-flex align-items-center gap-1 p-0">
                 <span>{{ __('View All') }}</span>
-                <i class="fas fa-arrow-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }} small"></i>
+                <i class="fas fa-arrow-{{ is_rtl() ? 'left' : 'right' }} small"></i>
             </a>
         </div>
 
@@ -299,17 +299,17 @@
                 <i class="fas fa-times" style="font-size: 14px;"></i>
             </button>
             <h5 class="offcanvas-title fw-bolder text-light mb-0" id="mobileFilterLabel" style="font-size: 20px;">
-                {{ __('الفلاتر') }}
+                {{ __('Filters') }}
             </h5>
             <a href="{{ route('meals.index') }}" class="text-decoration-none fw-bold" style="color: #ff7a18; font-size: 14px;">
-                {{ __('مسح الكل') }}
+                {{ __('Clear All') }}
             </a>
         </div>
         <div class="offcanvas-body p-4 pt-2">
             <form action="{{ route('meals.index') }}" method="GET">
                 <!-- Categories Multi-select Chips (Ref 3) -->
                 <div class="mb-4">
-                    <label class="form-label text-light fw-bold mb-3" style="font-size: 14px;">{{ __('التصنيف') }}</label>
+                    <label class="form-label text-light fw-bold mb-3" style="font-size: 14px;">{{ __('Category') }}</label>
                     <div class="d-flex flex-wrap gap-2">
                         @foreach($categories as $cat)
                             <label class="btn rounded-pill px-3 py-1.5 border-0 d-inline-flex align-items-center gap-1.5 cursor-pointer"
@@ -327,7 +327,7 @@
                 <!-- Price Range Slider (Ref 3) -->
                 <div class="mb-4">
                     <div class="d-flex justify-content-between align-items-center mb-2">
-                        <label class="form-label text-light fw-bold mb-0" style="font-size: 14px;">{{ __('السعر الأقصى') }}</label>
+                        <label class="form-label text-light fw-bold mb-0" style="font-size: 14px;">{{ __('Max Price') }}</label>
                         <span class="fw-bold" style="color: #ff7a18; font-size: 16px;" id="priceValDisplayHome">₪{{ request('max_price', 60) }}</span>
                     </div>
                     <input type="range" name="max_price" class="form-range custom-orange-range" min="10" max="100" step="5"
@@ -341,19 +341,19 @@
 
                 <!-- Sort Segmented Control (Ref 3) -->
                 <div class="mb-4">
-                    <label class="form-label text-light fw-bold mb-3" style="font-size: 14px;">{{ __('الترتيب') }}</label>
+                    <label class="form-label text-light fw-bold mb-3" style="font-size: 14px;">{{ __('Sort') }}</label>
                     <div class="d-flex p-1 rounded-4" style="background: #1c1c1c; border: 1px solid rgba(255, 255, 255, 0.08);">
                         <label class="flex-grow-1 text-center py-2 rounded-3 cursor-pointer mb-0 {{ request('sort', 'newest') == 'newest' ? 'bg-primary text-dark fw-bold' : 'text-secondary' }}" style="font-size: 12px; color: {{ request('sort', 'newest') == 'newest' ? '#1b0e03 !important;' : '' }}">
                             <input type="radio" name="sort" value="newest" class="d-none" {{ request('sort', 'newest') == 'newest' ? 'checked' : '' }}>
-                            {{ __('الأحدث') }}
+                            {{ __('Newest') }}
                         </label>
                         <label class="flex-grow-1 text-center py-2 rounded-3 cursor-pointer mb-0 {{ request('sort') == 'top_rated' ? 'bg-primary text-dark fw-bold' : 'text-secondary' }}" style="font-size: 12px; color: {{ request('sort') == 'top_rated' ? '#1b0e03 !important;' : '' }}">
                             <input type="radio" name="sort" value="top_rated" class="d-none" {{ request('sort') == 'top_rated' ? 'checked' : '' }}>
-                            {{ __('الأعلى تقييماً') }}
+                            {{ __('Top Rated') }}
                         </label>
                         <label class="flex-grow-1 text-center py-2 rounded-3 cursor-pointer mb-0 {{ request('sort') == 'price_low' ? 'bg-primary text-dark fw-bold' : 'text-secondary' }}" style="font-size: 12px; color: {{ request('sort') == 'price_low' ? '#1b0e03 !important;' : '' }}">
                             <input type="radio" name="sort" value="price_low" class="d-none" {{ request('sort') == 'price_low' ? 'checked' : '' }}>
-                            {{ __('الأقل سعراً') }}
+                            {{ __('Price: Low to High') }}
                         </label>
                     </div>
                 </div>
@@ -361,8 +361,8 @@
                 <!-- Verified Kitchens Switch (Ref 3) -->
                 <div class="d-flex justify-content-between align-items-center p-3 rounded-4 mb-4" style="background: #1c1c1c; border: 1px solid rgba(255, 255, 255, 0.08);">
                     <div>
-                        <h6 class="fw-bold text-light mb-0" style="font-size: 14px;">{{ __('مطابخ موثقة فقط') }}</h6>
-                        <small class="text-secondary" style="font-size: 11px;">{{ __('شيفات تم التحقق من مطابخهم') }}</small>
+                        <h6 class="fw-bold text-light mb-0" style="font-size: 14px;">{{ __('Verified Kitchens Only') }}</h6>
+                        <small class="text-secondary" style="font-size: 11px;">{{ __('Chefs with verified home kitchens') }}</small>
                     </div>
                     <div class="form-check form-switch m-0 p-0">
                         <input class="form-check-input ms-0 custom-switch" type="checkbox" role="switch" id="verifiedSwitchHome" style="width: 48px; height: 26px;">
@@ -371,7 +371,7 @@
 
                 <!-- Sticky Primary Button (Ref 3) -->
                 <button type="submit" class="btn btn-primary w-100 rounded-pill py-3 fw-bolder shadow-sm" style="font-size: 16px; color: #1b0e03 !important;">
-                    {{ __('عرض 7 وجبة') }}
+                    {{ __('Show 7 meals') }}
                 </button>
             </form>
         </div>

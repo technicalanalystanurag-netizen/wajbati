@@ -27,18 +27,18 @@ class LegalPagesAndSeoTest extends TestCase
     }
 
     /**
-     * Test legal pages render in Arabic when locale is ar.
+     * Test legal pages render in Hindi when locale is hi.
      */
-    public function test_legal_pages_render_in_arabic_when_locale_is_ar(): void
+    public function test_legal_pages_render_in_hindi_when_locale_is_hi(): void
     {
-        app()->setLocale('ar');
+        app()->setLocale('hi');
 
         $privacy = $this->get(route('privacy'));
         $privacy->assertOk();
-        $privacy->assertSee(__('Privacy Policy', [], 'ar'));
+        $privacy->assertSee(__('Privacy Policy', [], 'hi'));
 
         $terms = $this->get(route('terms'));
         $terms->assertOk();
-        $terms->assertSee(__('Terms of Service', [], 'ar'));
+        $terms->assertSee(__('Terms of Service', [], 'hi'));
     }
 }

@@ -60,7 +60,7 @@ Wajbati is a production-hardened multi-vendor culinary marketplace platform buil
 | `APP_ENV` | Environment | `local` / `production` |
 | `APP_DEBUG` | Debug mode | `false` in production |
 | `APP_TIMEZONE` | System timezone | `Asia/Gaza` |
-| `APP_LOCALE` | Default UI locale | `ar` |
+| `APP_LOCALE` | Default UI locale | `hi` |
 | `APP_FALLBACK_LOCALE` | Fallback locale | `en` |
 | `DB_CONNECTION` | Database driver | `mysql` or `sqlite` |
 | `SHOP_CURRENCY_CODE` | ISO Currency code | `ILS` |

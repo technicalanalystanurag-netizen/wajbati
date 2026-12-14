@@ -96,7 +96,7 @@
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h5 class="fw-bold text-main mb-0">{{ __('Recent Transactions') }}</h5>
                         <a href="{{ route('dashboard.orders.index') }}" class="btn btn-link text-primary text-decoration-none small fw-semibold p-0">
-                            {{ __('View All') }} <i class="fas fa-arrow-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }} ms-1"></i>
+                            {{ __('View All') }} <i class="fas fa-arrow-{{ is_rtl() ? 'left' : 'right' }} ms-1"></i>
                         </a>
                     </div>
 

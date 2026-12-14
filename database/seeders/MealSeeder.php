@@ -27,10 +27,10 @@ class MealSeeder extends Seeder
         }
 
         Meal::firstOrCreate(
-            ['name' => 'Traditional Maqluba', 'chef_id' => $chef->id],
+            ['name' => 'पारंपरिक मकलूबा', 'chef_id' => $chef->id],
             [
                 'category_id' => $category->id,
-                'description' => 'A famous Palestinian dish with rice, chicken, and vegetables.',
+                'description' => 'चावल, मुर्ग़े और सब्ज़ियों के साथ बना एक प्रसिद्ध फ़िलिस्तीनी व्यंजन।',
                 'price' => 15.50,
                 'number_persons' => 4,
                 'is_available' => true,
@@ -39,10 +39,10 @@ class MealSeeder extends Seeder
         );
 
         Meal::firstOrCreate(
-            ['name' => 'Hummus with Meat', 'chef_id' => $chef->id],
+            ['name' => 'मांस के साथ हम्मस', 'chef_id' => $chef->id],
             [
                 'category_id' => $category->id,
-                'description' => 'Creamy hummus topped with roasted spiced meat.',
+                'description' => 'भुने हुए मसालेदार मांस के साथ परोसा गया मखनी हम्मस।',
                 'price' => 8.00,
                 'number_persons' => 2,
                 'is_available' => true,

@@ -8,13 +8,13 @@ use Tests\TestCase;
 class I18nCoverageTest extends TestCase
 {
     /**
-     * Test money helper formats correctly in AR and EN.
+     * Test money helper formats correctly in HI and EN.
      */
     public function test_money_helper_formats_currency_correctly(): void
     {
-        app()->setLocale('ar');
-        $this->assertEquals('15.50 ₪', money(15.5));
-        $this->assertEquals('0.00 ₪', money(0));
+        app()->setLocale('hi');
+        $this->assertEquals('₪ 15.50', money(15.5));
+        $this->assertEquals('₪ 0.00', money(0));
 
         app()->setLocale('en');
         $this->assertEquals('₪ 15.50', money(15.5));
@@ -86,22 +86,22 @@ class I18nCoverageTest extends TestCase
 
     /**
      * Scan resources/views and app/ for __('...'), trans('...'), @lang('...')
-     * and assert every key is defined in lang/ar.json and lang/en.json.
+     * and assert every key is defined in lang/hi.json and lang/en.json.
      */
-    public function test_all_translation_keys_are_defined_in_ar_and_en(): void
+    public function test_all_translation_keys_are_defined_in_hi_and_en(): void
     {
-        $arJsonPath = base_path('lang/ar.json');
+        $hiJsonPath = base_path('lang/hi.json');
         $enJsonPath = base_path('lang/en.json');
 
-        $this->assertFileExists($arJsonPath);
+        $this->assertFileExists($hiJsonPath);
         $this->assertFileExists($enJsonPath);
 
-        $arKeys = json_decode(File::get($arJsonPath), true) ?: [];
+        $hiKeys = json_decode(File::get($hiJsonPath), true) ?: [];
         $enKeys = json_decode(File::get($enJsonPath), true) ?: [];
 
         $discoveredKeys = $this->extractTranslationKeys();
 
-        $missingInAr = [];
+        $missingInHi = [];
         $missingInEn = [];
 
         foreach ($discoveredKeys as $key => $occurrences) {
@@ -113,8 +113,8 @@ class I18nCoverageTest extends TestCase
                 continue;
             }
 
-            if (! array_key_exists($key, $arKeys)) {
-                $missingInAr[] = "{$key} (in ".implode(', ', array_slice($occurrences, 0, 2)).')';
+            if (! array_key_exists($key, $hiKeys)) {
+                $missingInHi[] = "{$key} (in ".implode(', ', array_slice($occurrences, 0, 2)).')';
             }
 
             if (! array_key_exists($key, $enKeys)) {
@@ -123,8 +123,8 @@ class I18nCoverageTest extends TestCase
         }
 
         $messages = [];
-        if (! empty($missingInAr)) {
-            $messages[] = 'Missing in lang/ar.json ('.count($missingInAr)." keys):\n".implode("\n", array_slice($missingInAr, 0, 25));
+        if (! empty($missingInHi)) {
+            $messages[] = 'Missing in lang/hi.json ('.count($missingInHi)." keys):\n".implode("\n", array_slice($missingInHi, 0, 25));
         }
         if (! empty($missingInEn)) {
             $messages[] = 'Missing in lang/en.json ('.count($missingInEn)." keys):\n".implode("\n", array_slice($missingInEn, 0, 25));
@@ -256,10 +256,14 @@ class I18nCoverageTest extends TestCase
         $contactResponse->assertOk();
         $this->assertEquals('en', app()->getLocale());
 
-        // Switch back to ar
-        $responseAr = $this->get(route('lang.switch', 'ar'));
-        $responseAr->assertRedirect();
-        $responseAr->assertSessionHas('locale', 'ar');
-        $responseAr->assertCookie('locale', 'ar');
+        // Switch to the default Hindi locale
+        $responseHi = $this->get(route('lang.switch', 'hi'));
+        $responseHi->assertRedirect();
+        $responseHi->assertSessionHas('locale', 'hi');
+        $responseHi->assertCookie('locale', 'hi');
+
+        $contactResponseHi = $this->withCookie('locale', 'hi')->get(route('contact'));
+        $contactResponseHi->assertOk();
+        $this->assertEquals('hi', app()->getLocale());
     }
 }

@@ -78,11 +78,51 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'ar'),
+    'locale' => env('APP_LOCALE', 'hi'),
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Supported Locales
+    |--------------------------------------------------------------------------
+    |
+    | The list of locales the application is allowed to switch to. The locale
+    | switcher, the SetLocale middleware and the /lang/{locale} route all
+    | read from this list, so adding a language means adding it here and
+    | publishing its translation files under /lang.
+    |
+    */
+
+    'locales' => ['hi', 'en'],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Locale Display Names
+    |--------------------------------------------------------------------------
+    |
+    | Human readable name for each supported locale. The values are passed
+    | through the translator, so each locale file can render its own name
+    | for every language (for example "Hindi" vs "हिन्दी").
+    |
+    */
+
+    'locale_names' => ['hi' => 'Hindi', 'en' => 'English'],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Right To Left Locales
+    |--------------------------------------------------------------------------
+    |
+    | Locales rendered right-to-left. Hindi is left-to-right, so this list is
+    | empty by default; it is kept configurable so an RTL language can be
+    | added later without touching the views.
+    |
+    */
+
+    'rtl_locales' => [],
 
     /*
     |--------------------------------------------------------------------------
