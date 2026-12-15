@@ -1,5 +1,7 @@
 # UI Review: Chef Portal & Admin Dashboard
 
+> **Archived review note (2026-10):** Written for the Arabic-era UI. The app now defaults to Hindi (`hi`); the Arabic copy quoted below is kept verbatim as historical evidence.
+
 ## 1. Audit
 - **Surfaces**: `chef.dashboard`, `chef.orders.*`, `chef.meals.*`, `dashboard` (Admin), `dashboard.orders.*`, `dashboard.users.*`.
 - **Authorization**: Strict role gating enforced. Chef cannot access admin panels or other chefs' meals.

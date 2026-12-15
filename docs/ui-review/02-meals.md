@@ -1,5 +1,7 @@
 # UI Review: Meals Index & Meal Details
 
+> **Archived review note (2026-10):** Written for the Arabic-era UI. The app now defaults to Hindi (`hi`); the Arabic copy quoted below is kept verbatim as historical evidence.
+
 ## 1. Audit
 - **Surfaces**: `front.meals.index` (catalog, sidebar filters, sorting, grid) and `front.meals.show` (gallery, pricing, servings, prep time, chef card, cart drawer, reviews).
 - **Asset Integrity**: Verified zero CDN requests. All icons bundled locally via Font Awesome SVG/webfonts.

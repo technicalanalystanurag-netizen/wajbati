@@ -1,5 +1,7 @@
 # UI Review: Cart, Checkout & Orders
 
+> **Archived review note (2026-10):** Written for the Arabic-era UI. The app now defaults to Hindi (`hi`); the Arabic copy quoted below is kept verbatim as historical evidence.
+
 ## 1. Audit
 - **Surfaces**: `front.cart.index`, `front.orders.index`, `front.orders.show`.
 - **Commerce Integrity**: Quote calculation verified with multi-chef breakdown. Delivery fee calculated per chef.

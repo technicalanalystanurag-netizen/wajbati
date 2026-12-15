@@ -1,5 +1,7 @@
 # Mobile Redesign (<768px) Implementation Plan
 
+> **Archived plan note (2026-10):** This plan was written for the Arabic-era UI. The app now defaults to Hindi (`hi`); the Arabic copy quoted below is kept verbatim as historical evidence.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Transform the mobile experience (<768px) of the entire Wajbati application across every route and layout, matching the 6 approved reference screens with bespoke mobile tokens, components, bottom tab bars, sticky bars, and bottom sheets, leaving Desktop (≥768px) strictly unchanged.

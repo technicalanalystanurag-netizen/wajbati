@@ -1,5 +1,7 @@
 # UI Review: Auth & Profile Settings
 
+> **Archived review note (2026-10):** Written for the Arabic-era UI. The app now defaults to Hindi (`hi`); the Arabic copy quoted below is kept verbatim as historical evidence.
+
 ## 1. Audit
 - **Surfaces**: `auth.login`, `auth.register`, `auth.forgot-password`, `profile.edit`, `front.chef.profile.edit`.
 - **Security & UX**: Form validation feedback, CSRF protection, password confirmation dialogs, and email verification notice.

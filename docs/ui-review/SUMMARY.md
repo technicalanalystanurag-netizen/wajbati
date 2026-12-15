@@ -1,5 +1,7 @@
 # Wajbati Impeccable UI/UX Review & Polish
 
+> **Archived review note (2026-10):** This directory records the Arabic-era UI review pass. The application now ships **Hindi (`hi`)** as the primary locale (Hindi strings live in `lang/hi.json`), so the Arabic copy quoted below is kept verbatim as historical evidence rather than current UI text.
+
 This directory documents the comprehensive Impeccable review pass (Audit, Critique, Harden, Clarify, Adapt, Polish) across all core storefront, portal, and administration surfaces in both **Arabic (RTL)** and **English (LTR)**.
 
 ## Review Methodology

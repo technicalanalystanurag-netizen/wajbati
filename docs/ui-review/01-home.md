@@ -1,5 +1,7 @@
 # UI Review: Home Page (`front.home`)
 
+> **Archived review note (2026-10):** Written for the Arabic-era UI. The app now defaults to Hindi (`hi`); the Arabic copy quoted below is kept verbatim as historical evidence.
+
 ## 1. Audit
 - **Visual Structure**: Hero banner with dynamic call-to-actions, category carousel, featured meals grid, chef showcase spotlight, and community testimonials.
 - **Typography & Font**: Cairo webfont loaded locally. Headings properly scaled (`h1` 2.5rem - 3.25rem on desktop, 1.85rem on mobile).
