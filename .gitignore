@@ -1,15 +1,12 @@
 *.log
 .DS_Store
-.env
 .env.backup
-.env.production
 .phpactor.json
 .phpunit.result.cache
 /.fleet
 /.idea
 /.nova
 /.phpunit.cache
-/.vscode
 /.zed
 /auth.json
 /node_modules
@@ -34,3 +31,4 @@ credentials.txt
 # Python bytecode caches (skill helper scripts)
 __pycache__/
 *.py[cod]
+config.bat

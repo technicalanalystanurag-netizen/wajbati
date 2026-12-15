@@ -18,6 +18,11 @@ Last updated: 2026-12-15. Re-verify source before implementing.
 - `I18nCoverageTest` fails if any `__()`/`trans()`/`@lang()` key used in `resources/views` or `app` is missing from `lang/hi.json` or `lang/en.json`. Adding a string means adding it to **both** files.
 - Notifications resolve locale via `$notifiable->locale ?? app()->getLocale()`.
 
+## Currency
+- Shop currency is the **Indian Rupee (`INR`, `₹`)** since 2026-12-15 (previously ILS/₪). It is configured in `config/shop.php` through `SHOP_CURRENCY_CODE` and `SHOP_CURRENCY_SYMBOL` in `.env`.
+- Format every price with the `money()` helper (`₹ 15.50`) — never hardcode a currency symbol in a view. The three layouts expose `data-currency="{{ config('shop.currency.symbol') }}"` on `<html>` so `resources/js/motion.js` reads the symbol from the DOM instead of hardcoding it.
+- Only the display symbol and ISO code changed; the numeric price values in the database were left as they are.
+
 ## Data
 - Demo content is Hindi: `DemoSeeder` (4 chefs, 7 meals, reviews), `CategorySeeder` (पूर्वी / पश्चिमी / मिठाई / फास्ट फूड / पारंपरिक), `MealSeeder`.
 - The live SQLite DB was migrated to Hindi in place. `database/database.sqlite` is tracked, so a Hindi-content change shows up in the diff.
