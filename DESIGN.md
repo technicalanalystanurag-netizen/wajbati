@@ -1,4 +1,4 @@
-# Wajbati (وجبتي) — Design System & Guidelines
+# Wajbati (वाजबती) — Design System & Guidelines
 
 ## Core Principles
 Wajbati’s visual identity communicates culinary warmth, appetizing intimacy, and modern craftsmanship through a refined, dark dining aesthetic.
@@ -31,8 +31,9 @@ Wajbati’s visual identity communicates culinary warmth, appetizing intimacy, a
 ---
 
 ## 2. Typography
-- **Arabic (Primary / Default):** `Cairo`, sans-serif (via local `@fontsource/cairo`)
+- **Hindi (Primary / Default):** system Devanagari UI font (falls back gracefully; no external requests)
 - **Latin / English:** `Inter`, sans-serif (via local `@fontsource/inter`)
+- **Legacy Cairo:** still bundled via local `@fontsource/cairo` for headings; it carries no Devanagari glyphs
 - **Zero CDN Rule:** No external font stylesheets (`fonts.googleapis.com` or similar); all fonts bundled locally through Vite.
 - **Hierarchy:**
   - Display / Hero: 2.5rem – 3.5rem, weight 800

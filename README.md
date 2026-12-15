@@ -1,4 +1,4 @@
-# Wajbati (وجباتي) — Culinary Marketplace & Food Delivery Platform 🍽️
+# Wajbati (वाजबती) — Culinary Marketplace & Food Delivery Platform 🍽️
 
 Wajbati is a production-hardened multi-vendor culinary marketplace platform built with **Laravel 12 (PHP 8.2 / 8.3)**, **Bootstrap 5 (RTL/LTR)**, and **Vite**. It connects independent chefs, cloud kitchens, and restaurants with customers seeking fresh, authentic, and handcrafted signature meals.
 
@@ -7,11 +7,11 @@ Wajbati is a production-hardened multi-vendor culinary marketplace platform buil
 ## 🛠️ Tech Stack & Architecture
 
 - **Backend:** Laravel 12.x on PHP 8.2 / 8.3
-- **Frontend:** Bootstrap 5.3 (native RTL & LTR builds), Font Awesome 6, Chart.js, Alpine.js, Cairo Arabic Typography
+- **Frontend:** Bootstrap 5.3, Font Awesome 6, Chart.js, Alpine.js, self-hosted Inter/Cairo typography (Devanagari renders through the system UI font)
 - **Asset Pipeline:** Vite (fully self-hosted, zero CDN requests)
 - **Database:** MySQL 8.0+ in production, SQLite for fast zero-config local testing and CI
 - **Caching & Queue:** Database/Redis driver for asynchronous notifications and stats caching
-- **Testing:** Pest & PHPUnit with 116+ automated security, commerce, and feature tests
+- **Testing:** Pest & PHPUnit with 144 automated security, commerce, i18n, and feature tests
 
 ---
 
@@ -19,8 +19,8 @@ Wajbati is a production-hardened multi-vendor culinary marketplace platform buil
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/your-org/wajbati.git
-   cd wajbati
+   git clone https://github.com/technicalanalystanurag-netizen/food-delivery-project.git
+   cd food-delivery-project
    ```
 
 2. **Install dependencies:**
@@ -49,6 +49,8 @@ Wajbati is a production-hardened multi-vendor culinary marketplace platform buil
    php artisan serve
    php artisan queue:work
    ```
+
+   **Windows quick start (CMD):** `run.bat` — stops stale dev servers, clears caches, and serves the app on <http://127.0.0.1:8000>. Pass a port to override it: `run.bat 8081`.
 
 ---
 
