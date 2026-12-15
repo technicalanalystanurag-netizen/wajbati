@@ -29,3 +29,8 @@ testsprite_tests/tmp/config.json
 
 
 .vercel
+credentials.txt
+
+# Python bytecode caches (skill helper scripts)
+__pycache__/
+*.py[cod]
