@@ -24,11 +24,16 @@ Last updated: 2026-12-15. Re-verify source before implementing.
 
 ## Git state
 - Branch `main`. `origin` = `Momen-ai/wajbati` (read-only for the current GitHub account `technicalanalystanurag-netizen`).
-- `fork` = `technicalanalystanurag-netizen/wajbati` (GitHub fork of origin, created 2026-12-15) and is the only remote that accepts pushes from this account.
+- `fork` = `technicalanalystanurag-netizen/wajbati` (GitHub fork of origin, created 2026-12-15).
+- `publish` = `technicalanalystanurag-netizen/food-delivery-project` — the app is published here on `main` (2026-12-15). The unrelated TastyIgniter clone stays on its `4.x` branch in the same repository.
 - Conventional Commits. `vendor/bin/pint --dirty --format agent` is required for PHP edits.
+- Local demo logins live in the gitignored `credentials.txt` at the project root. Never paste their contents into a tracked file, a commit, or chat.
+- `php artisan serve --port=8081` is the local server (`APP_URL` matches). Port 8000 can be stale or another app.
+- `SeederSecurityTest` is green after the fix that sets `$_ENV`/`$_SERVER` alongside `putenv()` — `env()` reads `$_SERVER` before `$_ENV` and `getenv()`.
 
 ## Gotchas learned
-- **Two different apps exist in this workspace.** `food-delivery-project` is an unrelated TastyIgniter clone. `wajbati` is the app served on `127.0.0.1:8000`.
+- **Two different apps exist in this workspace.** `food-delivery-project` started as an unrelated TastyIgniter clone (still on branch `4.x`); as of 2026-12-15 its `main` branch publishes the `wajbati` app. `wajbati` is the app served on `127.0.0.1:8000`.
+- **Hindi has no bundled webfont.** `Inter`/`Cairo` are bundled but carry no Devanagari glyphs, so Devanagari falls back to the system UI font. Adding a bundled Devanagari webfont needs a dependency change, which requires approval.
 - **Stale `php artisan serve` processes on port 8000 silently serve old code.** Before verifying UI changes, kill every `php -S` process and start exactly one. Multiple servers can also make a different app answer on the same port.
 - Laravel cookies are encrypted by `EncryptCookies`, which runs **before** `SetLocale` (appended to the `web` group). A hand-crafted plaintext `Cookie: locale=en` request will therefore be ignored — test locale switching by hitting `/lang/en` and reusing the cookie jar.
 - `env()` reads `$_SERVER` before `$_ENV` and `getenv()`, so `putenv()` alone does **not** override `.env` values inside tests. Set `$_ENV` and `$_SERVER` as well (see `SeederSecurityTest`).
