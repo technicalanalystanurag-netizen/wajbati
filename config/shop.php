@@ -8,8 +8,8 @@ return [
     */
 
     'currency' => [
-        'code' => env('SHOP_CURRENCY_CODE', 'ILS'),
-        'symbol' => env('SHOP_CURRENCY_SYMBOL', '₪'),
+        'code' => env('SHOP_CURRENCY_CODE', 'INR'),
+        'symbol' => env('SHOP_CURRENCY_SYMBOL', '₹'),
     ],
 
     // Fixed delivery fee per chef sub-order

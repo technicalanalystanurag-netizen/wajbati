@@ -65,8 +65,8 @@ Wajbati is a production-hardened multi-vendor culinary marketplace platform buil
 | `APP_LOCALE` | Default UI locale | `hi` |
 | `APP_FALLBACK_LOCALE` | Fallback locale | `en` |
 | `DB_CONNECTION` | Database driver | `mysql` or `sqlite` |
-| `SHOP_CURRENCY_CODE` | ISO Currency code | `ILS` |
-| `SHOP_CURRENCY_SYMBOL` | Currency symbol | `₪` |
+| `SHOP_CURRENCY_CODE` | ISO Currency code | `INR` |
+| `SHOP_CURRENCY_SYMBOL` | Currency symbol | `₹` |
 | `SHOP_DELIVERY_FEE` | Delivery fee per chef | `3.00` |
 | `SHOP_CARD_ENABLED` | Credit card gateway toggle | `false` (COD by default) |
 | `REQUIRE_EMAIL_VERIFICATION` | Force email verification | `true` |

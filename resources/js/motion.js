@@ -319,8 +319,8 @@ export function initCountUp() {
 
             const el = entry.target;
             const targetVal = parseFloat(el.getAttribute('data-count-up')) || 0;
-            const isCurrency = el.textContent.includes('₪') || el.textContent.includes('ILS');
-            const currencySymbol = isCurrency ? (el.textContent.includes('₪') ? '₪' : 'ILS') : '';
+            const currencySymbol = document.documentElement.dataset.currency || '';
+            const isCurrency = currencySymbol !== '' && el.textContent.includes(currencySymbol);
 
             const counter = { val: 0 };
             gsap.to(counter, {

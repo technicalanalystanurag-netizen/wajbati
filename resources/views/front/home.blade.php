@@ -328,14 +328,14 @@
                 <div class="mb-4">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <label class="form-label text-light fw-bold mb-0" style="font-size: 14px;">{{ __('Max Price') }}</label>
-                        <span class="fw-bold" style="color: #ff7a18; font-size: 16px;" id="priceValDisplayHome">₪{{ request('max_price', 60) }}</span>
+                        <span class="fw-bold" style="color: #ff7a18; font-size: 16px;" id="priceValDisplayHome">{{ config('shop.currency.symbol') }}{{ request('max_price', 60) }}</span>
                     </div>
                     <input type="range" name="max_price" class="form-range custom-orange-range" min="10" max="100" step="5"
                            value="{{ request('max_price', 60) }}" id="maxPriceSliderHome"
-                           oninput="document.getElementById('priceValDisplayHome').innerText = '₪' + this.value">
+                           oninput="document.getElementById('priceValDisplayHome').innerText = '{{ config('shop.currency.symbol') }}' + this.value">
                     <div class="d-flex justify-content-between text-secondary" style="font-size: 11px;">
-                        <span>₪10</span>
-                        <span>₪100</span>
+                        <span>{{ config('shop.currency.symbol') }}10</span>
+                        <span>{{ config('shop.currency.symbol') }}100</span>
                     </div>
                 </div>
 

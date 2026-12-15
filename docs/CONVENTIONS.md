@@ -8,7 +8,7 @@ This document establishes the architecture, code conventions, standards, and rul
 
 - **Rule:** Never hardcode currency symbols (`$`, `€`, `EGP`) or fee numbers in views, emails, notifications, or services.
 - **Helper:** All prices, subtotals, fees, and totals must be rendered via the global `money($amount)` helper (e.g. `{{ money($order->total) }}`).
-- **Configuration:** Currencies and default delivery fees are read strictly from `config('shop.currency')` (`'code' => 'ILS', 'symbol' => '₪'`) and `config('shop.delivery_fee')`.
+- **Configuration:** Currencies and default delivery fees are read strictly from `config('shop.currency')` (`'code' => 'INR', 'symbol' => '₹'`) and `config('shop.delivery_fee')`.
 - **Database Storage:** Stored as decimal `(10, 2)` or integer cents. Order items must snapshot `price` and `meal_name`.
 
 ---

@@ -26,7 +26,7 @@ class NewOrderNotification extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         $locale = $notifiable->locale ?? app()->getLocale();
-        $symbol = config('shop.currency.symbol', '₪');
+        $symbol = config('shop.currency.symbol', '₹');
 
         return (new MailMessage)
             ->subject(__('New Order Received! #:id', ['id' => $this->order->id], $locale))

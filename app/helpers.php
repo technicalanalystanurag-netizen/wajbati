@@ -19,7 +19,7 @@ if (! function_exists('money')) {
         $numeric = (float) ($amount ?? 0);
         $formatted = number_format($numeric, 2);
         $currencyConfig = config('shop.currency');
-        $symbol = is_array($currencyConfig) ? ($currencyConfig['symbol'] ?? '₪') : (string) ($currencyConfig ?: '₪');
+        $symbol = is_array($currencyConfig) ? ($currencyConfig['symbol'] ?? '₹') : (string) ($currencyConfig ?: '₹');
 
         return is_rtl()
             ? "{$formatted} {$symbol}"

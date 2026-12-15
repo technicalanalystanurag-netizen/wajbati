@@ -12,13 +12,16 @@ class I18nCoverageTest extends TestCase
      */
     public function test_money_helper_formats_currency_correctly(): void
     {
+        $this->assertEquals('INR', config('shop.currency.code'));
+        $this->assertEquals('₹', config('shop.currency.symbol'));
+
         app()->setLocale('hi');
-        $this->assertEquals('₪ 15.50', money(15.5));
-        $this->assertEquals('₪ 0.00', money(0));
+        $this->assertEquals('₹ 15.50', money(15.5));
+        $this->assertEquals('₹ 0.00', money(0));
 
         app()->setLocale('en');
-        $this->assertEquals('₪ 15.50', money(15.5));
-        $this->assertEquals('₪ 0.00', money(0));
+        $this->assertEquals('₹ 15.50', money(15.5));
+        $this->assertEquals('₹ 0.00', money(0));
     }
 
     /**

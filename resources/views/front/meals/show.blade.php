@@ -188,7 +188,7 @@
                 const total = (basePrice * qty).toFixed(2);
                 const priceSpan = document.getElementById('mobileMealTotalPrice');
                 if (priceSpan) {
-                    priceSpan.innerText = '₪' + total;
+                    priceSpan.innerText = '{{ config('shop.currency.symbol') }}' + total;
                 }
             }
         </script>
